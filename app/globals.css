@@ -12,7 +12,7 @@
   --accent: #7656ee;
   --accent-hover: #6242df;
   --accent-soft: rgba(118, 86, 238, 0.09);
-  --font-fraunces: "Fraunces";
+  --font-display: "Instrument Serif";
   --font-inter: "Inter";
   --font-jetbrains-mono: "JetBrains Mono";
 }
@@ -25,8 +25,8 @@
   --color-ink-secondary: var(--ink-secondary);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --font-sans: var(--font-inter), "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-serif: var(--font-display), "Iowan Old Style", Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -39,6 +39,8 @@ body {
   background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
 }
 
 /* Hairline border helpers */

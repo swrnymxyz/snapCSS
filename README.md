@@ -2,7 +2,9 @@
 
 **UI Screenshot → Clean HTML/CSS & Tailwind Component Converter**
 
-A warm, minimalist editorial portfolio tool built with Next.js (App Router), TypeScript, Tailwind CSS, CodeMirror, and the Google Gemini API (`gemini-2.5-flash`).
+**[Live App → snapcss-rho.vercel.app](https://snapcss-rho.vercel.app)** — No sign-in or API key required for visitors.
+
+A warm, minimalist editorial portfolio tool built with Next.js (App Router), TypeScript, Tailwind CSS, CodeMirror, and the Google Gemini API (`gemini-3.5-flash-lite` / `gemini-3.8-flash`).
 
 ## Features
 
@@ -14,7 +16,9 @@ A warm, minimalist editorial portfolio tool built with Next.js (App Router), Typ
 - **Targeted Refinement**: Compact floating refine bar sends current code + natural-language instruction back to `/api/generate`.
 - **Production Safeguards**: Server-only `GEMINI_API_KEY`, MIME and 4MB validation, markdown fence stripping, and an in-memory per-IP rate limiter (15 req/hr).
 
-## Local Development
+## Self-Hosting & Local Development *(Developers Only)*
+
+> Visitors using the hosted app do **not** need an API key. The steps below are only if you want to run or host your own copy.
 
 ```bash
 npm install
@@ -23,8 +27,8 @@ cp .env.example .env.local
 npm run dev
 ```
 
-## Deploying to Vercel
+### Deploying Your Own Copy to Vercel
 
-1. Push this repository to GitHub and import it in Vercel.
+1. Push or fork this repository on GitHub and import it in Vercel.
 2. Add `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
-3. Deploy — Next.js App Router and `/api/generate` work out of the box with zero extra configuration.
+3. Deploy — `vercel.json` configures Next.js App Router and `/api/generate` automatically.

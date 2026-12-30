@@ -7,6 +7,8 @@ import {
   type OutputMode,
 } from "@/lib/prompts";
 
+export const maxDuration = 60;
+
 const ALLOWED_MIME_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB
 const MAX_CODE_CHARS = 80_000;
@@ -14,6 +16,9 @@ const MAX_INSTRUCTION_CHARS = 1_500;
 
 const RATE_LIMIT_MAX = 15;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
+// Official current free-tier-capable Gemini Flash models (gemini-2.5-flash was deprecated in late 2026)
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"] as const;
 
 interface RateBucket {
   count: number;
@@ -72,6 +77,101 @@ function extractRawBase64(input: string): string {
 function estimateBase64Bytes(base64: string): number {
   const padding = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
   return Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+}
+
+function getModelCandidates(): string[] {
+  const custom = process.env.GEMINI_MODEL?.trim();
+  if (custom) {
+    return [custom, ...DEFAULT_MODELS.filter((m) => m !== custom)];
+  }
+  return [...DEFAULT_MODELS];
+}
+
+function parseUpstreamError(err: unknown): {
+  status: number;
+  code: string;
+  message: string;
+  shouldFallbackModel: boolean;
+} {
+  const rawMessage =
+    err instanceof Error
+      ? err.message
+      : typeof err === "string"
+        ? err
+        : "Unknown Gemini API error";
+
+  const statusFromErr =
+    typeof err === "object" && err !== null && "status" in err && typeof err.status === "number"
+      ? err.status
+      : undefined;
+
+  const lower = rawMessage.toLowerCase();
+
+  if (
+    statusFromErr === 401 ||
+    lower.includes("api_key_invalid") ||
+    lower.includes("api key not valid") ||
+    lower.includes("invalid api key")
+  ) {
+    return {
+      status: 401,
+      code: "INVALID_API_KEY",
+      message:
+        "Your GEMINI_API_KEY appears invalid. Verify the key in Vercel Environment Variables (no extra quotes or spaces) and redeploy.",
+      shouldFallbackModel: false,
+    };
+  }
+
+  if (
+    statusFromErr === 429 ||
+    lower.includes("resource_exhausted") ||
+    lower.includes("quota") ||
+    lower.includes("rate limit")
+  ) {
+    return {
+      status: 429,
+      code: "GEMINI_QUOTA_EXCEEDED",
+      message:
+        "Gemini API free-tier rate limit or quota was reached. Wait a moment and try again, or try the instant sample presets.",
+      shouldFallbackModel: true,
+    };
+  }
+
+  if (
+    statusFromErr === 404 ||
+    lower.includes("not found") ||
+    lower.includes("no longer available") ||
+    lower.includes("is not supported")
+  ) {
+    return {
+      status: 502,
+      code: "MODEL_UNAVAILABLE",
+      message: "The configured Gemini model was unavailable. Please try again in a moment.",
+      shouldFallbackModel: true,
+    };
+  }
+
+  if (statusFromErr === 403 || lower.includes("permission_denied")) {
+    return {
+      status: 403,
+      code: "GEMINI_PERMISSION_DENIED",
+      message:
+        "Gemini API rejected the request (403 Permission Denied). Check that your Google AI Studio API key has access enabled and no referrer restrictions blocking Vercel.",
+      shouldFallbackModel: false,
+    };
+  }
+
+  const safeDetail = rawMessage
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[REDACTED]")
+    .replace(/\s+/g, " ")
+    .slice(0, 180);
+
+  return {
+    status: 502,
+    code: "UPSTREAM_ERROR",
+    message: `Gemini request failed (${safeDetail}). Please try again.`,
+    shouldFallbackModel: false,
+  };
 }
 
 export async function POST(request: NextRequest) {
@@ -167,7 +267,8 @@ export async function POST(request: NextRequest) {
     validMimeType = mimeType;
   }
 
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  // Strip accidental surrounding quotes if pasted with quotes into env vars
+  const apiKey = process.env.GEMINI_API_KEY?.trim().replace(/^["']|["']$/g, "");
   if (!apiKey) {
     return NextResponse.json(
       {
@@ -196,76 +297,86 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  try {
-    const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey });
+  const models = getModelCandidates();
+  let lastParsedError: ReturnType<typeof parseUpstreamError> | null = null;
 
-    const response = isRefinement
-      ? await ai.models.generateContent({
-          model: "gemini-2.5-flash",
-          config: {
-            systemInstruction: getRefinementSystemPrompt(mode),
-            temperature: 0.2,
-          },
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  text: `Current component code (${mode === "tailwind" ? "Tailwind CSS" : "Vanilla HTML + CSS"}):\n\n${validCurrentCode}\n\nUser refinement request:\n${validInstruction}\n\nReturn ONLY the complete updated raw code with no markdown fences.`,
-                },
-              ],
+  for (const model of models) {
+    try {
+      const response = isRefinement
+        ? await ai.models.generateContent({
+            model,
+            config: {
+              systemInstruction: getRefinementSystemPrompt(mode),
             },
-          ],
-        })
-      : await ai.models.generateContent({
-          model: "gemini-2.5-flash",
-          config: {
-            systemInstruction: getGenerationSystemPrompt(mode),
-            temperature: 0.2,
-          },
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  inlineData: {
-                    data: cleanedBase64,
-                    mimeType: validMimeType,
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: `Current component code (${mode === "tailwind" ? "Tailwind CSS" : "Vanilla HTML + CSS"}):\n\n${validCurrentCode}\n\nUser refinement request:\n${validInstruction}\n\nReturn ONLY the complete updated raw code with no markdown fences.`,
                   },
-                },
-                {
-                  text:
-                    mode === "tailwind"
-                      ? "Convert this UI screenshot into a clean, faithful, production-ready HTML fragment using Tailwind CSS utility classes. Return ONLY the raw HTML fragment without markdown code fences."
-                      : "Convert this UI screenshot into clean, faithful, production-ready Vanilla HTML + CSS (a single scoped <style> block followed by semantic HTML markup). Return ONLY the raw code without markdown code fences.",
-                },
-              ],
+                ],
+              },
+            ],
+          })
+        : await ai.models.generateContent({
+            model,
+            config: {
+              systemInstruction: getGenerationSystemPrompt(mode),
             },
-          ],
-        });
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    inlineData: {
+                      data: cleanedBase64,
+                      mimeType: validMimeType,
+                    },
+                  },
+                  {
+                    text:
+                      mode === "tailwind"
+                        ? "Convert this UI screenshot into a clean, faithful, production-ready HTML fragment using Tailwind CSS utility classes. Return ONLY the raw HTML fragment without markdown code fences."
+                        : "Convert this UI screenshot into clean, faithful, production-ready Vanilla HTML + CSS (a single scoped <style> block followed by semantic HTML markup). Return ONLY the raw code without markdown code fences.",
+                  },
+                ],
+              },
+            ],
+          });
 
-    const rawText = response.text ?? "";
-    const code = stripCodeFences(rawText);
+      const rawText = response.text ?? "";
+      const code = stripCodeFences(rawText);
 
-    if (!code) {
-      return NextResponse.json(
-        {
-          error: "The model returned an empty response. Please try again with a clearer UI screenshot.",
-          code: "EMPTY_RESPONSE",
-        },
-        { status: 502 }
-      );
+      if (!code) {
+        return NextResponse.json(
+          {
+            error: "The model returned an empty response. Please try again with a clearer UI screenshot.",
+            code: "EMPTY_RESPONSE",
+          },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({ code });
+    } catch (err) {
+      console.error(`[SnapCSS /api/generate] Gemini error on model ${model}:`, err);
+      const parsed = parseUpstreamError(err);
+      lastParsedError = parsed;
+      if (!parsed.shouldFallbackModel) {
+        break;
+      }
     }
-
-    return NextResponse.json({ code });
-  } catch (err) {
-    console.error("[SnapCSS /api/generate] Gemini error:", err);
-    return NextResponse.json(
-      {
-        error: "Generation failed while contacting Gemini. Please check your API key and try again.",
-        code: "UPSTREAM_ERROR",
-      },
-      { status: 502 }
-    );
   }
+
+  return NextResponse.json(
+    {
+      error:
+        lastParsedError?.message ??
+        "Generation failed while contacting Gemini. Please check your API key and try again.",
+      code: lastParsedError?.code ?? "UPSTREAM_ERROR",
+    },
+    { status: lastParsedError?.status ?? 502 }
+  );
 }

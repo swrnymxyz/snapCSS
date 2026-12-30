@@ -68,29 +68,29 @@ const MINIMAL_NAVBAR_SVG = svgToDataUrl(`
 const PROFILE_BADGE_SVG = svgToDataUrl(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
   <rect width="640" height="480" fill="#f7f5ee"/>
-  <rect x="120" y="88" width="400" height="304" rx="22" fill="#ffffff" stroke="#e4e0d6" stroke-width="1.5"/>
-  <rect x="148" y="116" width="58" height="58" rx="16" fill="#ede9df"/>
-  <circle cx="177" cy="139" r="11" fill="#7656ee" opacity="0.88"/>
-  <path d="M159 164c3.5-9.5 11.5-14 18-14s14.5 4.5 18 14" fill="#1a1a1a" opacity="0.85"/>
-  <text x="222" y="140" font-family="Georgia, serif" font-size="21" font-style="italic" fill="#1a1a1a">Maya Lin-Sato</text>
-  <rect x="372" y="124" width="68" height="20" rx="10" fill="#f2effc"/>
-  <text x="406" y="138" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#7656ee">VERIFIED</text>
-  <text x="222" y="162" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#6b6860">Design Engineer · Zurich &amp; Tokyo</text>
-  <text x="148" y="206" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#44423c">Crafting calm typography systems, design tools,</text>
-  <text x="148" y="226" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#44423c">and tactile interfaces for the modern web.</text>
-  <rect x="148" y="250" width="344" height="58" rx="12" fill="#fbfaf6" stroke="#ece9e0" stroke-width="1"/>
-  <text x="184" y="275" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1a1a1a">48</text>
-  <text x="184" y="294" font-family="Inter, -apple-system, sans-serif" font-size="11" fill="#6b6860">Systems</text>
-  <line x1="262" y1="262" x2="262" y2="296" stroke="#e8e4da" stroke-width="1"/>
+  <rect x="112" y="88" width="416" height="304" rx="22" fill="#ffffff" stroke="#e4e0d6" stroke-width="1.5"/>
+  <rect x="140" y="116" width="58" height="58" rx="16" fill="#ede9df"/>
+  <circle cx="169" cy="139" r="11" fill="#7656ee" opacity="0.88"/>
+  <path d="M151 164c3.5-9.5 11.5-14 18-14s14.5 4.5 18 14" fill="#1a1a1a" opacity="0.85"/>
+  <text x="214" y="140" font-family="Georgia, serif" font-size="21" font-style="italic" fill="#1a1a1a">Swarnim Adhikari</text>
+  <rect x="394" y="124" width="68" height="20" rx="10" fill="#f2effc"/>
+  <text x="428" y="138" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#7656ee">VERIFIED</text>
+  <text x="214" y="162" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#6b6860">Design Engineer · swrnym.xyz</text>
+  <text x="140" y="206" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#44423c">Crafting editorial typography tools, calm web</text>
+  <text x="140" y="226" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#44423c">utilities, and tactile interfaces for the web.</text>
+  <rect x="140" y="250" width="360" height="58" rx="12" fill="#fbfaf6" stroke="#ece9e0" stroke-width="1"/>
+  <text x="178" y="275" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1a1a1a">48</text>
+  <text x="178" y="294" font-family="Inter, -apple-system, sans-serif" font-size="11" fill="#6b6860">Projects</text>
+  <line x1="260" y1="262" x2="260" y2="296" stroke="#e8e4da" stroke-width="1"/>
   <text x="294" y="275" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1a1a1a">12.4k</text>
   <text x="294" y="294" font-family="Inter, -apple-system, sans-serif" font-size="11" fill="#6b6860">Followers</text>
-  <line x1="382" y1="262" x2="382" y2="296" stroke="#e8e4da" stroke-width="1"/>
-  <text x="412" y="275" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1a1a1a">99%</text>
-  <text x="412" y="294" font-family="Inter, -apple-system, sans-serif" font-size="11" fill="#6b6860">Response</text>
-  <rect x="148" y="328" width="214" height="40" rx="10" fill="#1a1a1a"/>
-  <text x="255" y="353" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#ffffff">Follow Designer</text>
-  <rect x="372" y="328" width="120" height="40" rx="10" fill="#ffffff" stroke="#dcd8ce" stroke-width="1.2"/>
-  <text x="432" y="353" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#1a1a1a">Message</text>
+  <line x1="384" y1="262" x2="384" y2="296" stroke="#e8e4da" stroke-width="1"/>
+  <text x="416" y="275" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1a1a1a">99%</text>
+  <text x="416" y="294" font-family="Inter, -apple-system, sans-serif" font-size="11" fill="#6b6860">Response</text>
+  <rect x="140" y="328" width="226" height="40" rx="10" fill="#1a1a1a"/>
+  <text x="253" y="353" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#ffffff">Follow Designer</text>
+  <rect x="376" y="328" width="124" height="40" rx="10" fill="#ffffff" stroke="#dcd8ce" stroke-width="1.2"/>
+  <text x="438" y="353" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#1a1a1a">Message</text>
 </svg>
 `);
 
@@ -567,24 +567,24 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
 
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-center gap-2">
-        <h2 class="font-serif text-xl italic tracking-tight text-[#1a1a1a]">
-          Maya Lin-Sato
+        <h2 class="font-serif text-2xl italic tracking-tight text-[#1a1a1a]">
+          Swarnim Adhikari
         </h2>
         <span class="rounded-full bg-[#7656ee]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#7656ee] uppercase">
           Verified
         </span>
       </div>
-      <p class="mt-0.5 text-sm text-[#6b6860]">Design Engineer · Zurich &amp; Tokyo</p>
+      <p class="mt-0.5 text-sm text-[#6b6860]">Design Engineer · swrnym.xyz</p>
     </div>
   </header>
 
   <p class="mt-5 text-sm leading-relaxed text-[#44423c]">
-    Crafting calm typography systems, design tools, and tactile interfaces for the modern web.
+    Crafting editorial typography tools, calm web utilities, and tactile interfaces for the web.
   </p>
 
   <dl class="mt-5 grid grid-cols-3 divide-x divide-black/8 rounded-xl border border-black/8 bg-[#fbfaf6] py-3 text-center">
     <div class="px-2">
-      <dt class="text-[11px] text-[#6b6860]">Systems</dt>
+      <dt class="text-[11px] text-[#6b6860]">Projects</dt>
       <dd class="mt-0.5 text-base font-semibold text-[#1a1a1a]">48</dd>
     </div>
     <div class="px-2">
@@ -664,11 +664,11 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
 
   .snap-profile__name {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-size: 25px;
     font-style: italic;
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 
   .snap-profile__badge {
@@ -774,20 +774,20 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
 
     <div>
       <div class="snap-profile__name-row">
-        <h2 class="snap-profile__name">Maya Lin-Sato</h2>
+        <h2 class="snap-profile__name">Swarnim Adhikari</h2>
         <span class="snap-profile__badge">Verified</span>
       </div>
-      <p class="snap-profile__role">Design Engineer · Zurich &amp; Tokyo</p>
+      <p class="snap-profile__role">Design Engineer · swrnym.xyz</p>
     </div>
   </header>
 
   <p class="snap-profile__bio">
-    Crafting calm typography systems, design tools, and tactile interfaces for the modern web.
+    Crafting editorial typography tools, calm web utilities, and tactile interfaces for the web.
   </p>
 
   <dl class="snap-profile__stats">
     <div class="snap-profile__stat">
-      <dt>Systems</dt>
+      <dt>Projects</dt>
       <dd>48</dd>
     </div>
     <div class="snap-profile__stat">
