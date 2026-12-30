@@ -26,7 +26,7 @@ export function buildStandaloneHtmlDocument(code: string, mode: OutputMode): str
         extend: {
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Helvetica Neue', 'sans-serif'],
-            serif: ['Fraunces', 'Georgia', 'serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           },
         },
@@ -43,7 +43,7 @@ export function buildStandaloneHtmlDocument(code: string, mode: OutputMode): str
   <title>SnapCSS Component</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   ${tailwindHead}
   <style>
     html, body {
