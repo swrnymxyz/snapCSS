@@ -2,7 +2,7 @@
 
 **UI Screenshot → Clean HTML/CSS & Tailwind Component Converter**
 
-**[Live App → snapcss-rho.vercel.app](https://snapcss-rho.vercel.app)** — No sign-in or API key required for visitors.
+**[Live App → snapcss.swrnym.xyz](https://snapcss.swrnym.xyz)** — No sign-in or API key required for visitors.
 
 A warm, minimalist editorial portfolio tool built with Next.js (App Router), TypeScript, Tailwind CSS, CodeMirror, and the Google Gemini API (`gemini-3.5-flash-lite` / `gemini-3.8-flash`).
 
