@@ -2,14 +2,26 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://snapcss.swrnym.xyz"),
   title: "SnapCSS — UI Screenshot to Clean HTML, CSS & Tailwind",
   description:
     "Turn any UI screenshot into clean, semantic, editable HTML/CSS or Tailwind code with instant live preview and iterative refinement.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "SnapCSS — UI Screenshot to Clean HTML, CSS & Tailwind",
     description:
-      "Minimal editorial utility for turning UI screenshots into clean, editable HTML, CSS, and Tailwind components.",
+      "Minimal utility for turning UI screenshots into clean, editable HTML, CSS, and Tailwind components.",
+    url: "https://snapcss.swrnym.xyz",
+    siteName: "SnapCSS",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "SnapCSS — UI Screenshot to Clean HTML, CSS & Tailwind",
+    description:
+      "Turn any UI screenshot into clean, editable HTML, CSS, and Tailwind components.",
   },
 };
 
