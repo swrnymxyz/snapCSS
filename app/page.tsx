@@ -301,7 +301,7 @@ export default function HomePage() {
               onClick={handleReset}
               className="group inline-flex items-baseline gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7656ee]"
             >
-              <span className="font-serif text-[27px] leading-none font-normal italic tracking-[-0.015em] text-[#1a1a1a] transition-colors group-hover:text-[#7656ee]">
+              <span className="font-display text-[19px] leading-none font-semibold tracking-[-0.03em] text-[#1a1a1a] transition-colors group-hover:text-[#7656ee]">
                 SnapCSS
               </span>
               <span className="hidden rounded-full border border-black/8 bg-[#fbfaf6] px-2.5 py-0.5 text-[11px] font-medium text-[#6b6860] sm:inline-block">

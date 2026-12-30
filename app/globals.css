@@ -12,7 +12,7 @@
   --accent: #7656ee;
   --accent-hover: #6242df;
   --accent-soft: rgba(118, 86, 238, 0.09);
-  --font-display: "Instrument Serif";
+  --font-display: "Plus Jakarta Sans";
   --font-inter: "Inter";
   --font-jetbrains-mono: "JetBrains Mono";
 }
@@ -25,8 +25,8 @@
   --color-ink-secondary: var(--ink-secondary);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --font-display: var(--font-display), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-  --font-serif: var(--font-display), "Iowan Old Style", Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 

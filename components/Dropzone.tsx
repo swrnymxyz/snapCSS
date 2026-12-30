@@ -133,11 +133,10 @@ export function Dropzone({
 
   return (
     <section className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
-      {/* Editorial Headline */}
+      {/* Headline */}
       <div className="max-w-2xl text-center">
-        <h1 className="font-serif text-[2.65rem] leading-[1.06] font-normal tracking-[-0.015em] text-[#1a1a1a] sm:text-[3.75rem]">
-          Turn any UI screenshot into{" "}
-          <span className="italic">clean, editable code.</span>
+        <h1 className="font-display text-[2.2rem] leading-[1.1] font-semibold tracking-[-0.035em] text-[#1a1a1a] sm:text-[3.15rem]">
+          Turn any UI screenshot into clean, editable code.
         </h1>
         <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed tracking-[-0.005em] text-[#6b6860]">
           Drop a design capture, paste from your clipboard, or test a sample below to inspect
@@ -251,7 +250,7 @@ export function Dropzone({
                     </span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#6b6860] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#7656ee]" />
                   </div>
-                  <h3 className="mt-1 font-serif text-[22px] leading-tight italic tracking-[-0.01em] text-[#1a1a1a]">
+                  <h3 className="mt-1 font-display text-[16.5px] leading-snug font-semibold tracking-[-0.02em] text-[#1a1a1a]">
                     {preset.title}
                   </h3>
                   <p className="mt-1 text-[12.5px] leading-snug text-[#6b6860]">

@@ -19,7 +19,7 @@ const PRICING_CARD_SVG = svgToDataUrl(`
   <rect x="148" y="34" width="344" height="412" rx="20" fill="#ffffff" stroke="#e4e0d6" stroke-width="1.5"/>
   <rect x="176" y="64" width="96" height="24" rx="12" fill="#f2effc"/>
   <text x="224" y="80" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#7656ee" letter-spacing="0.4">STUDIO PLAN</text>
-  <text x="176" y="122" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#1a1a1a">Editorial Pro</text>
+  <text x="176" y="122" font-family="Plus Jakarta Sans, Inter, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.5" fill="#1a1a1a">Studio Pro</text>
   <text x="176" y="144" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#6b6860">For independent designers and small teams.</text>
   <text x="176" y="196" font-family="Inter, -apple-system, sans-serif" font-size="40" font-weight="600" fill="#1a1a1a" letter-spacing="-1.2">$24</text>
   <text x="252" y="196" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#6b6860">/ month</text>
@@ -49,7 +49,7 @@ const MINIMAL_NAVBAR_SVG = svgToDataUrl(`
   <rect x="28" y="176" width="584" height="72" rx="16" fill="#ffffff" stroke="#e4e0d6" stroke-width="1.5"/>
   <rect x="48" y="198" width="28" height="28" rx="8" fill="#1a1a1a"/>
   <circle cx="62" cy="212" r="5" fill="#f7f5ee"/>
-  <text x="88" y="217" font-family="Georgia, serif" font-size="17" font-style="italic" fill="#1a1a1a">Atelier</text>
+  <text x="88" y="217" font-family="Plus Jakarta Sans, Inter, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.4" fill="#1a1a1a">Atelier</text>
   <g font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#6b6860">
     <text x="210" y="216" fill="#1a1a1a" font-weight="500">Foundry</text>
     <text x="280" y="216">Specimens</text>
@@ -72,7 +72,7 @@ const PROFILE_BADGE_SVG = svgToDataUrl(`
   <rect x="140" y="116" width="58" height="58" rx="16" fill="#ede9df"/>
   <circle cx="169" cy="139" r="11" fill="#7656ee" opacity="0.88"/>
   <path d="M151 164c3.5-9.5 11.5-14 18-14s14.5 4.5 18 14" fill="#1a1a1a" opacity="0.85"/>
-  <text x="214" y="140" font-family="Georgia, serif" font-size="21" font-style="italic" fill="#1a1a1a">Swarnim Adhikari</text>
+  <text x="214" y="140" font-family="Plus Jakarta Sans, Inter, -apple-system, sans-serif" font-size="19" font-weight="600" letter-spacing="-0.4" fill="#1a1a1a">Swarnim Adhikari</text>
   <rect x="394" y="124" width="68" height="20" rx="10" fill="#f2effc"/>
   <text x="428" y="138" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#7656ee">VERIFIED</text>
   <text x="214" y="162" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#6b6860">Design Engineer · swrnym.xyz</text>
@@ -106,8 +106,8 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
     <span class="inline-flex items-center rounded-full bg-[#7656ee]/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#7656ee] uppercase">
       Studio Plan
     </span>
-    <h2 class="font-serif text-2xl italic tracking-tight text-[#1a1a1a]">
-      Editorial Pro
+    <h2 class="font-display text-2xl font-semibold tracking-tight text-[#1a1a1a]">
+      Studio Pro
     </h2>
     <p class="text-sm leading-relaxed text-[#6b6860]">
       For independent designers and small teams.
@@ -200,11 +200,10 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
 
   .snap-pricing__title {
     margin: 12px 0 6px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 25px;
-    font-style: italic;
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   .snap-pricing__desc {
@@ -291,7 +290,7 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
 <article class="snap-pricing">
   <header>
     <span class="snap-pricing__badge">Studio Plan</span>
-    <h2 class="snap-pricing__title">Editorial Pro</h2>
+    <h2 class="snap-pricing__title">Studio Pro</h2>
     <p class="snap-pricing__desc">For independent designers and small teams.</p>
   </header>
 
@@ -352,7 +351,7 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
           <circle cx="7" cy="7" r="4.5" fill="currentColor" />
         </svg>
       </span>
-      <span class="font-serif text-lg italic tracking-tight">Atelier</span>
+      <span class="font-display text-base font-semibold tracking-tight">Atelier</span>
     </a>
 
     <nav aria-label="Primary" class="flex flex-wrap items-center gap-6 text-sm">
@@ -440,10 +439,10 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
   }
 
   .snap-nav-wordmark {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
-    font-style: italic;
-    letter-spacing: -0.02em;
+    font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   .snap-nav-links {
@@ -567,7 +566,7 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
 
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-center gap-2">
-        <h2 class="font-serif text-2xl italic tracking-tight text-[#1a1a1a]">
+        <h2 class="font-display text-xl font-semibold tracking-tight text-[#1a1a1a]">
           Swarnim Adhikari
         </h2>
         <span class="rounded-full bg-[#7656ee]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#7656ee] uppercase">
@@ -664,11 +663,10 @@ export const SAMPLE_PRESETS: SamplePreset[] = [
 
   .snap-profile__name {
     margin: 0;
-    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-    font-size: 25px;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   .snap-profile__badge {
